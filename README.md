@@ -183,7 +183,7 @@ This is a screensaver that displays the Star Wars Asciimation from
 
 #### Sysmon
 
-(For Linux/Mac systems only) Displays the CPU/Memory usage over time in a graphic
+Displays the CPU/Memory usage over time in a graphic
 alike screensaver.
 
 #### WWTR.IN

@@ -279,17 +279,21 @@ class SysmonScreen(ScreenBase, PositionHelperBase):
 
         Note: This also takes care of sleep (defined by delay property)
         """
-        
-        # TODO - Implement similar features for Windows/Mac OS
-        #        maybe consider psutil package
-        if os.name != "posix":
-            raise exception.TermSaverException(help_msg="OS is not supported!")
 
-        # memory info
-        mem_info = common.get_mem_usage()
-        
-        # cpu info
-        cpu = common.get_cpu_usage(self.delay)
+
+
+        if os.name == 'nt':
+            #cuz windows is special - Elementus
+            counters = common.get_win_counters(self.delay)
+            cpu = counters['cpu']
+            mem_info = (counters['mem_used_percent'], counters['mem_total_mb'])
+        elif os.name == 'posix':
+            # linux/unix based systems
+            cpu = common.get_cpu_usage(self.delay)
+            mem_info = common.get_mem_usage()
+        else:
+            # default fallback (should not happen)
+            raise exception.UnsupportedPlatformException(os.name)
 
         self.info['total_mem'] = mem_info[1]
 
